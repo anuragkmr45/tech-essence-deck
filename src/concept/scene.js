@@ -189,6 +189,38 @@ export function init(root) {
     on(view, 'pointermove', (e) => { const r = view.getBoundingClientRect(); mouse.tx = ((e.clientX - r.left) / r.width) * 2 - 1; mouse.ty = ((e.clientY - r.top) / r.height) * 2 - 1; mouse.px = e.clientX; mouse.py = e.clientY; });
     on(view, 'pointerleave', () => { mouse.px = -999; mouse.py = -999; });
 
+    /* ---------- site-wide cursor (fine pointers only) ---------- */
+    {
+        // created lazily on the first real mouse/pen move, so touch devices never get it
+        let cd = null, cr = null, cx = -100, cy = -100, rx = -100, ry = -100, shown = false, rs = 1, down = false, hot = false, pic = false;
+        const HOT = 'a,button,[role="button"],.row,.wrow,.sk,.aw,.scard,.pip,.burger,.sx-fab,.pg-next,.pg-play,.pg-log-filters em,.pg-toc a,input,textarea,select';
+        const mk = () => {
+            cd = document.createElement('div'); cr = document.createElement('div');
+            cd.className = 'cur-dot'; cr.className = 'cur-ring'; sx.appendChild(cr); sx.appendChild(cd); sx.classList.add('has-cur');
+            cleanups.push(() => { cd.remove(); cr.remove(); sx.classList.remove('has-cur', 'cur-on'); });
+            const tick = () => {
+                if (!alive) return;
+                rx = lerp(rx, cx, .2); ry = lerp(ry, cy, .2);
+                const target = pic ? 0 : hot ? 1.9 : down ? .7 : 1; rs = lerp(rs, target, .2);
+                cd.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%) scale(' + (hot ? 0.5 : 1) + ')';
+                cr.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0) translate(-50%,-50%) scale(' + rs + ')';
+                cr.style.opacity = shown ? Math.min(1, rs) : 0;
+                requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+        };
+        on(document, 'pointermove', (e) => {
+            if (e.pointerType === 'touch') return;
+            if (!cd) mk();
+            cx = e.clientX; cy = e.clientY; if (!shown) { shown = true; rx = cx; ry = cy; sx.classList.add('cur-on'); }
+            const t = e.target; hot = !!(t && t.closest && t.closest(HOT));
+            const r = img.getBoundingClientRect();
+            pic = !hot && cx > r.left && cx < r.right && cy > r.top && cy < r.bottom && sc.scrollTop < H * 0.9 && !sx.classList.contains('paged');
+        });
+        on(document.documentElement, 'mouseleave', () => { shown = false; sx.classList.remove('cur-on'); });
+        on(document, 'pointerdown', (e) => { if (e.pointerType !== 'touch') down = true; }); on(document, 'pointerup', () => { down = false; });
+    }
+
     /* ---------- reveals ---------- */
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); if (e.target.dataset.count) countUp(e.target); } }), { root: sc, threshold: 0.2 });
     $$('.rv,.split').forEach((el) => io.observe(el));
