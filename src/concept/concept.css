@@ -114,7 +114,7 @@
 /* mobile */
 .sx--m{height:720px;border-radius:14px}.sx--m .top-chip{display:none}.sx--m .sx-top{padding:12px 16px}.sx--m .pill{display:none}
 .sx--m .hero-name{font-size:calc(var(--u)*13.6)}.sx--m .hero-role{font-size:calc(var(--u)*8.4)}.sx--m .hero-text{top:calc(var(--vh)*.1)}
-.sx--m .hero-pic{height:calc(var(--vh)*.4);bottom:calc(var(--vh)*.32)}.sx--m .hero-chip{left:16px;top:auto;bottom:calc(var(--vh)*.265);font-size:11px}.sx--m .hero-card{display:none}
+.sx--m .hero-pic{height:calc(var(--vh)*.4);bottom:calc(var(--vh)*.32)}.sx--m .hero-chip{left:16px;top:auto;bottom:calc(var(--vh)*.265);font-size:11px}.sx--m .hero-card{display:none}.sx--m .hero-chip{display:none}
 .sx--m .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(rgba(12,8,5,0),rgba(12,8,5,.88));z-index:2;pointer-events:none}.sx--m .hero-copy{left:16px;right:16px;width:auto;bottom:calc(var(--vh)*.085)}.sx--m .hero-copy p{font-size:17px}.sx--m .hero-scroll{display:none}.sx--m .btns{margin-top:12px}
 .sx--m .pip{left:68%;top:54%}.sx--m .pip svg{width:46px;height:56px}.sx--m .pip-b{left:34px;top:-22px}
 .sx--m .sx-dock{max-width:calc(100% - 20px);overflow:hidden;bottom:12px}.sx--m .sx-dock a{padding:9px 10px;font-size:11.5px}.sx--m .sx-dock a[data-go=experience],.sx--m .sx-dock a[data-go=skills]{display:none}.sx--m .sx-fab{display:none}
@@ -134,7 +134,7 @@
 .fly{position:absolute;z-index:4;pointer-events:none;opacity:0;will-change:transform}
 .fly-in{position:absolute;inset:0;overflow:hidden;backdrop-filter:blur(20px) saturate(1.15);-webkit-backdrop-filter:blur(20px) saturate(1.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 24px 60px rgba(0,0,0,.35)}.fly-bg{position:absolute;inset:0;background:linear-gradient(150deg,rgba(158,190,228,.45),rgba(226,234,244,.16) 55%,rgba(120,150,190,.30));opacity:0}.fly-in img{position:relative}
 .fly-in img{width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 24px 50px rgba(0,0,0,.35))}
-.hero-pic{transition:opacity .18s}
+.hero-pic{transition:none}
 .sx.flying .hero-pic{opacity:0}
 
 /* ---------- spotlight hover (carried over from the current site) ---------- */
