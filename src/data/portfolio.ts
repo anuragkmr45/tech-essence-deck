@@ -11,14 +11,14 @@ export const personalInfo = {
 
 export const aboutText = [
   "I'm a full-stack and mobile engineer passionate about building products that are secure, fast, and genuinely useful. My journey started with a curiosity about how systems work under the hood, which evolved into a deep interest in real-time applications, offline-first architectures, and developer tooling.",
-  "Currently, I'm working as a Founding Engineer at Hexmon Technology, where I architect and build enterprise-grade systems using Next.js, TypeScript, and PostgreSQL. I focus heavily on security—from rate limiting and CSRF protection to role-based access control and cryptographic implementations.",
+  "Currently, I'm working as a Engineer at Hexmon Technology, where I architect and build enterprise-grade systems using Next.js, TypeScript, and PostgreSQL. I focus heavily on security—from rate limiting and CSRF protection to role-based access control and cryptographic implementations.",
   "When I'm not coding, I'm probably exploring new AI tools, contributing to open-source projects, or tinkering with system design patterns. I believe in building things that scale gracefully and fail safely.",
 ];
 
 export const experience = [
   {
     period: "2024 — Present",
-    title: "Founding Engineer",
+    title: "Engineer",
     company: "Hexmon Technology",
     location: "Hyderabad",
     description: "Building and launching secure enterprise systems from the ground up.",

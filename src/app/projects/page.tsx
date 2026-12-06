@@ -1,57 +1,22 @@
 import type { Metadata } from "next";
-import AllProjects from "@/components/views/AllProjects";
+import StandalonePage from "@/concept/standalone";
 import { personalInfo } from "@/data/portfolio";
-import { contentRepository } from "@/lib/content/repository";
-import { serializeJsonLd } from "@/lib/seo";
-import { getSiteUrl } from "@/lib/site";
-
-const description = `Explore all projects by ${personalInfo.name} - Web, AI, Blockchain, Dev Tools, and more.`;
 
 export const metadata: Metadata = {
-  title: `All Projects | ${personalInfo.name}`,
-  description,
+  title: `Projects | ${personalInfo.name}`,
+  description: `Selected projects by ${personalInfo.name}.`,
   alternates: { canonical: "/projects" },
-  openGraph: {
-    title: `All Projects | ${personalInfo.name}`,
-    description,
-    type: "website",
-    url: "/projects",
-  },
 };
 
-export default async function ProjectsPage() {
-  const projects = await contentRepository.listProjects();
-  const siteUrl = getSiteUrl();
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: `Projects by ${personalInfo.name}`,
-    description,
-    url: new URL("/projects", siteUrl).toString(),
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: projects.map((project, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "CreativeWork",
-          name: project.title,
-          description: project.description,
-          ...(project.slug
-            ? { url: new URL(`/projects/${project.slug}`, siteUrl).toString() }
-            : {}),
-        },
-      })),
-    },
-  };
+const projects = [
+  { id: "p-signage", title: "Real-Time Digital Signage System", role: "Lead Developer", blurb: "Offline-first Electron players, real-time telemetry and a React CMS secured with mTLS device APIs." },
+  { id: "p-exam", title: "University Online Exam Software", role: "Full-Stack", blurb: "Admin and student portals serving 5,000+ users, with caching and performance tuning." },
+  { id: "p-vidchat", title: "VidChat", role: "Solo", blurb: "Peer-to-peer video calls with WebRTC, screen sharing and chat." },
+  { id: "p-magic", title: "Magic Notes", role: "Maintainer", blurb: "Open-source student notes app with 18+ contributors." },
+  { id: "p-encrypt", title: "@anuragkmr_45/encrypt-decrypt", role: "npm", blurb: "AES-256-GCM encryption utility with secure defaults, on npm." },
+];
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
-      />
-      <AllProjects projects={projects} />
-    </>
-  );
+export default function ProjectsPage() {
+  const items = projects.map((p, i) => ({ num: String(i + 1).padStart(2, "0"), title: p.title, org: p.role, blurb: p.blurb, href: `/?pg=${p.id}` }));
+  return <StandalonePage label="Projects" title="Things I've" em="built." intro="Selected work. Open one for the full write-up." items={items} />;
 }

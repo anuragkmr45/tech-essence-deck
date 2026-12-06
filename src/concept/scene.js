@@ -143,7 +143,7 @@ export function init(root) {
     function pipSay() { pi = (pi + 1) % lines.length; bubble.textContent = lines[pi]; bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = 'pop 4s infinite'; }
 
     /* ---------- role scramble ---------- */
-    const roleEl = $('#role'), roles = ['Full-Stack Engineer', 'Mobile Engineer', 'Founding Engineer', 'Secure Systems Builder'];
+    const roleEl = $('#role'), roles = ['Full-Stack Engineer', 'Mobile Engineer', 'Secure Systems Builder'];
     let ri = 0;
     function scramble(el, to, dur = 900) {
         const from = el.textContent, len = Math.max(from.length, to.length), t0 = performance.now(), glyphs = '01<>/{}#%&*+=';
@@ -443,7 +443,7 @@ export function init(root) {
             stack: ['Node.js', 'TypeScript', 'crypto'],
         },
         'w-exam': {
-            author: 'Founding Engineer, Hexmon Technology', listen: '11:20',
+            author: 'Engineer, Hexmon Technology', listen: '11:20',
             crumb: 'Writing / Case study', kind: 'Next read', next: 'w-sis', nextTitle: 'Building a Secure Student Information System from Scratch',
             tags: ['Case study', 'Performance', 'EdTech'],
             title: 'Scaling a University Exam Platform to 5000+ Concurrent Users', sub: 'What it takes to keep sub-100ms responses on the one day failure is not an option',
@@ -457,7 +457,7 @@ export function init(root) {
             stack: ['Node.js', 'PostgreSQL', 'Memcached', 'Redis'],
         },
         'w-sis': {
-            author: 'Founding Engineer, Hexmon Technology', listen: '9:45',
+            author: 'Engineer, Hexmon Technology', listen: '9:45',
             crumb: 'Writing / Case study', kind: 'Next read', next: 'w-apis', nextTitle: 'Building Secure APIs with Rate Limiting and CSRF Protection',
             tags: ['Case study', 'Security', 'Enterprise'],
             title: 'Building a Secure Student Information System from Scratch', sub: 'Architecture decisions behind an enterprise-grade SIS at Hexmon Technology',
@@ -471,7 +471,7 @@ export function init(root) {
             stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Redis', 'Vitest'],
         },
         'w-apis': {
-            author: 'Founding Engineer, Hexmon Technology', listen: '8:30',
+            author: 'Engineer, Hexmon Technology', listen: '8:30',
             crumb: 'Writing / Article', kind: 'Next read', next: 'w-offline', nextTitle: 'Offline-First Architecture: Lessons from a Digital Signage System',
             tags: ['Article', 'Security', 'Node.js'],
             title: 'Building Secure APIs with Rate Limiting and CSRF Protection', sub: 'A practical guide to protecting your Node.js backend',
@@ -484,7 +484,7 @@ export function init(root) {
             stack: ['Node.js', 'Redis', 'Express', 'Fastify'],
         },
         'w-offline': {
-            author: 'Founding Engineer, Hexmon Technology', listen: '12:05',
+            author: 'Engineer, Hexmon Technology', listen: '12:05',
             crumb: 'Writing / Article', kind: 'Next read', next: 'w-webrtc', nextTitle: 'Real-time Communication with WebRTC: A Practical Guide',
             tags: ['Article', 'Architecture', 'Offline-first'],
             title: 'Offline-First Architecture: Lessons from a Digital Signage System', sub: 'Designing for networks that fail, from a system that could not',
@@ -497,7 +497,7 @@ export function init(root) {
             stack: ['Electron', 'SQLite', 'WebSockets'],
         },
         'w-webrtc': {
-            author: 'Founding Engineer, Hexmon Technology', listen: '9:58',
+            author: 'Engineer, Hexmon Technology', listen: '9:58',
             crumb: 'Writing / Article', kind: 'Next read', next: 'w-exam', nextTitle: 'Scaling a University Exam Platform to 5000+ Concurrent Users',
             tags: ['Article', 'WebRTC', 'Real-time'],
             title: 'Real-time Communication with WebRTC: A Practical Guide', sub: 'Peer connections, signalling, and the parts the tutorials skip',
@@ -511,8 +511,8 @@ export function init(root) {
         },
         'e-hexmon': {
             crumb: 'Experience / 01', kind: 'Next role', next: 'e-cars24', nextTitle: 'Software Developer Intern, CARS24',
-            tags: ['Current', 'Founding Engineer'],
-            title: 'Founding Engineer', sub: 'Hexmon Technology',
+            tags: ['Current', 'Engineer'],
+            title: 'Engineer', sub: 'Hexmon Technology',
             facts: [['Period', '2024 — Present'], ['Company', 'Hexmon Technology'], ['Focus', 'Enterprise systems'], ['Mode', 'Full-time']],
             tldr: ['Architected and launched a Student Information System from zero', 'Owned API security end to end', 'Built the API test culture with Vitest'],
             secs: [
@@ -532,7 +532,7 @@ export function init(root) {
             stack: ['React', 'Next.js', 'Redux Toolkit', 'TypeScript', 'Nx'],
         },
         'e-udbha': {
-            crumb: 'Experience / 03', kind: 'Next role', next: 'e-hexmon', nextTitle: 'Founding Engineer, Hexmon Technology',
+            crumb: 'Experience / 03', kind: 'Next role', next: 'e-hexmon', nextTitle: 'Engineer, Hexmon Technology',
             tags: ['Mobile', 'React Native'],
             title: 'Full-Stack Mobile App Developer', sub: 'UDBHA',
             facts: [['Period', '2023 — 2024'], ['Company', 'UDBHA'], ['Focus', 'Mobile apps'], ['Mode', 'Full-time']],
@@ -601,6 +601,7 @@ export function init(root) {
         const n = e.target.closest('[data-pg-next]'); if (n) { openPage(n.dataset.pgNext); }
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pageOpen) closePage(); });
+    { const q = new URLSearchParams(location.search).get('pg'); if (q) setTimeout(() => openPage(q), 400); }
 
     /* ---------- spotlight hover (from the current site) ---------- */
     $$('.row,.wrow,.sk,.aw,.scard').forEach((el) => el.addEventListener('mousemove', (e) => {

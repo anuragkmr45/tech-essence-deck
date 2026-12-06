@@ -19,7 +19,7 @@ const About = () => {
 
         <li className="flex items-start gap-3 text-muted-foreground leading-relaxed">
           <span className="text-primary mt-1.5">▹</span>
-          <span>Currently working as a <span className="text-foreground font-medium">Founding Engineer at Hexmon Technology</span>, architecting enterprise-grade systems with Next.js, TypeScript, and PostgreSQL.</span>
+          <span>Currently working as a <span className="text-foreground font-medium">Engineer at Hexmon Technology</span>, architecting enterprise-grade systems with Next.js, TypeScript, and PostgreSQL.</span>
         </li>
 
         <li className="flex items-start gap-3 text-muted-foreground leading-relaxed">
