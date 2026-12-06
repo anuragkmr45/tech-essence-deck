@@ -293,7 +293,7 @@ body:has(#concept-root){background:#0c0805}
 body:has(#concept-root) nav:not(.sx-dock):not(.pg-toc){display:none}
 
 .sx.has-cur,.sx.has-cur *{cursor:none!important}
-.cur-dot,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:99999;border-radius:50%;opacity:0;mix-blend-mode:difference;background:#ede8de}
-.cur-dot{width:6px;height:6px;transition:opacity .25s}
-.cur-ring{width:34px;height:34px;background:transparent;border:1.5px solid #ede8de;will-change:transform}
-.sx.cur-on .cur-dot{opacity:1}
+.cur-b,.cur-dot,.cur-lab{position:fixed;left:0;top:0;pointer-events:none;z-index:99999;opacity:0;will-change:transform}
+.cur-b{font:italic 300 40px/1 var(--serif);text-shadow:0 0 12px rgba(0,0,0,.25)}
+.cur-dot{width:5px;height:5px;border-radius:50%}
+.cur-lab{font:600 9.5px var(--mono);letter-spacing:.16em}

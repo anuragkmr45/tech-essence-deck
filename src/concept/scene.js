@@ -191,33 +191,40 @@ export function init(root) {
 
     /* ---------- site-wide cursor (fine pointers only) ---------- */
     {
-        // created lazily on the first real mouse/pen move, so touch devices never get it
-        let cd = null, cr = null, cx = -100, cy = -100, rx = -100, ry = -100, shown = false, rs = 1, down = false, hot = false, pic = false;
+        // Brace cursor: italic { } hugging the point. Created lazily on the first real mouse/pen move, so touch never gets it.
+        let bl = null, brc = null, dot = null, lab = null, cx = -100, cy = -100, rx = -100, ry = -100, shown = false, gap = 16, hid = 1, down = false, hot = false, pic = false;
         const HOT = 'a,button,[role="button"],.row,.wrow,.sk,.aw,.scard,.pip,.burger,.sx-fab,.pg-next,.pg-play,.pg-log-filters em,.pg-toc a,input,textarea,select';
         const mk = () => {
-            cd = document.createElement('div'); cr = document.createElement('div');
-            cd.className = 'cur-dot'; cr.className = 'cur-ring'; sx.appendChild(cr); sx.appendChild(cd); sx.classList.add('has-cur');
-            cleanups.push(() => { cd.remove(); cr.remove(); sx.classList.remove('has-cur', 'cur-on'); });
+            const d = (cls, txt) => { const e = document.createElement('div'); e.className = cls; if (txt) e.textContent = txt; sx.appendChild(e); return e; };
+            bl = d('cur-b', '{'); brc = d('cur-b', '}'); dot = d('cur-dot'); lab = d('cur-lab', 'VIEW');
+            sx.classList.add('has-cur');
+            cleanups.push(() => { [bl, brc, dot, lab].forEach((e) => e.remove()); sx.classList.remove('has-cur', 'cur-on'); });
             const tick = () => {
                 if (!alive) return;
-                rx = lerp(rx, cx, .2); ry = lerp(ry, cy, .2);
-                const target = pic ? 0 : hot ? 1.9 : down ? .7 : 1; rs = lerp(rs, target, .2);
-                cd.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%) scale(' + (hot ? 0.5 : 1) + ')';
-                cr.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0) translate(-50%,-50%) scale(' + rs + ')';
-                cr.style.opacity = shown ? Math.min(1, rs) : 0;
+                rx = lerp(rx, cx, .22); ry = lerp(ry, cy, .22);
+                gap = lerp(gap, hot ? 38 : down ? 11 : 16, .2); hid = lerp(hid, pic || !shown ? 0 : 1, .25);
+                const col = sx.classList.contains('paged') ? '#ede8de' : 'var(--fg)';
+                const sc2 = down ? .85 : 1;
+                bl.style.transform = 'translate3d(' + (rx - gap) + 'px,' + ry + 'px,0) translate(-50%,-52%) scale(' + sc2 + ')';
+                brc.style.transform = 'translate3d(' + (rx + gap) + 'px,' + ry + 'px,0) translate(-50%,-52%) scale(' + sc2 + ')';
+                dot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0) translate(-50%,-50%) scale(' + (hot ? 0 : 1) + ')';
+                lab.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0) translate(-50%,-50%)';
+                lab.style.opacity = hot ? hid : 0;
+                [bl, brc, dot, lab].forEach((e) => { e.style.color = col; if (e !== lab) e.style.opacity = hid; });
+                dot.style.background = col;
                 requestAnimationFrame(tick);
             };
             requestAnimationFrame(tick);
         };
         on(document, 'pointermove', (e) => {
             if (e.pointerType === 'touch') return;
-            if (!cd) mk();
+            if (!bl) mk();
             cx = e.clientX; cy = e.clientY; if (!shown) { shown = true; rx = cx; ry = cy; sx.classList.add('cur-on'); }
             const t = e.target; hot = !!(t && t.closest && t.closest(HOT));
             const r = img.getBoundingClientRect();
             pic = !hot && cx > r.left && cx < r.right && cy > r.top && cy < r.bottom && sc.scrollTop < H * 0.9 && !sx.classList.contains('paged');
         });
-        on(document.documentElement, 'mouseleave', () => { shown = false; sx.classList.remove('cur-on'); });
+        on(document.documentElement, 'mouseleave', () => { shown = false; });
         on(document, 'pointerdown', (e) => { if (e.pointerType !== 'touch') down = true; }); on(document, 'pointerup', () => { down = false; });
     }
 
