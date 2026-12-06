@@ -174,6 +174,7 @@ export function init(root) {
     img.addEventListener('load', lensPrep); cleanups.push(() => img.removeEventListener('load', lensPrep));
     let lensR = 0;
     function drawLens() {
+        return; // pixel lens retired: the brace cursor is the only cursor everywhere
         if (sx.classList.contains('flying')) return;
         const w = lens.width, h = lens.height; lctx.clearRect(0, 0, w, h);
         const r = img.getBoundingClientRect();
@@ -222,7 +223,7 @@ export function init(root) {
             cx = e.clientX; cy = e.clientY; if (!shown) { shown = true; rx = cx; ry = cy; sx.classList.add('cur-on'); }
             const t = e.target; hot = !!(t && t.closest && t.closest(HOT));
             const r = img.getBoundingClientRect();
-            pic = !hot && cx > r.left && cx < r.right && cy > r.top && cy < r.bottom && sc.scrollTop < H * 0.9 && !sx.classList.contains('paged');
+            pic = false;
         });
         on(document.documentElement, 'mouseleave', () => { shown = false; });
         on(document, 'pointerdown', (e) => { if (e.pointerType !== 'touch') down = true; }); on(document, 'pointerup', () => { down = false; });
