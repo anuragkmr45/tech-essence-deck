@@ -576,7 +576,13 @@ export function init(root) {
     function flyUpdate() {
         if (!heroPic || !fly || !slotFig || !aboutFig) return;
         const rV = view.getBoundingClientRect(), rS = slotFig.getBoundingClientRect();
-        const p = clamp((rV.bottom - rS.top) / (rV.height * .72));
+        let p = clamp((rV.bottom - rS.top) / (rV.height * .72));
+        // mobile: tie the flight to scroll from the very first pixel, so the portrait glides
+        // out of the hero with no pop-in (the slot only enters view much later)
+        if (mobile) {
+            const slotDoc = rS.top - rV.top + sc.scrollTop;
+            p = clamp(sc.scrollTop / Math.max(1, slotDoc - rV.height * .28));
+        }
         const landed = p >= .985, air = p > 0 && !landed;
         sx.classList.toggle('flying', p > 0);
         aboutFig.style.opacity = landed ? '1' : '0';
@@ -584,7 +590,7 @@ export function init(root) {
         const rH = heroPic.getBoundingClientRect();
         // shrink into a card first (over the first 45% of the travel), then travel as a card,
         // so every mid-scroll position reads intentional instead of a huge image covering the screen
-        const tS = clamp(p / .15), eS = tS * tS * (3 - 2 * tS);
+        const tS = clamp(p / (mobile ? .26 : .15)), eS = tS * tS * (3 - 2 * tS);
         const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         // travel as a SMALL card (half the slot size) for the whole journey, then grow
         // into the slot only at the very end, per the user's ask to keep it minimized
