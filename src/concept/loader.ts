@@ -6,7 +6,8 @@ export function runIntro(): () => void {
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let seen = false;
   try { seen = sessionStorage.getItem(KEY) === "1" || localStorage.getItem(KEY) === "1"; } catch { /* storage blocked */ }
-  if (reduce || seen) return () => {};
+  const uncover = () => document.documentElement.classList.remove("ted-cover");
+  if (reduce || seen) { uncover(); return () => {}; }
   try { sessionStorage.setItem(KEY, "1"); localStorage.setItem(KEY, "1"); } catch { /* ignore */ }
 
   const ns = "http://www.w3.org/2000/svg";
@@ -46,6 +47,7 @@ export function runIntro(): () => void {
   mid.append(row, name);
   root.append(L, R, mid);
   document.body.appendChild(root);
+  uncover();
   const prevOverflow = document.documentElement.style.overflow;
   document.documentElement.style.overflow = "hidden";
 

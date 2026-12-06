@@ -69,6 +69,21 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var d=document.documentElement;if(!(sessionStorage.getItem('ted-intro-seen')||localStorage.getItem('ted-intro-seen'))&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&location.pathname==='/'){d.classList.add('ted-cover');setTimeout(function(){d.classList.remove('ted-cover')},4000)}}catch(e){}",
+          }}
+        />
+        <style dangerouslySetInnerHTML={{ __html: "html.ted-cover body::after{content:'';position:fixed;inset:0;background:#0c0805;z-index:99998}" }} />
+        <link
+          rel="preload"
+          as="image"
+          type="image/webp"
+          imageSrcSet="/concept/anurag-420.webp 420w, /concept/anurag-640.webp 640w, /concept/anurag-1000.webp 1000w"
+          imageSizes="(max-width:720px) 100vw, 480px"
+          fetchPriority="high"
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

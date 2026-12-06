@@ -1,5 +1,5 @@
 // @ts-nocheck
-import * as THREE from './three.module.js';
+import { BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, DoubleSide, Group, MathUtils, Mesh, MeshBasicMaterial, MeshMatcapMaterial, PerspectiveCamera, PlaneGeometry, Points, PointsMaterial, SRGBColorSpace, Scene, TubeGeometry, Vector3, WebGLRenderer } from 'three';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -243,7 +243,7 @@ export function init(root) {
     /* ---------- three scene ---------- */
     let renderer = null, scene, camera, upp = 0.01, braceL, braceR, cube, dust, dustMat, cards = [], cardsGroup, glOK = false;
     try {
-        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
+        renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
         glOK = true;
     } catch (err) { glOK = false; }
     function matcap() {
@@ -252,12 +252,12 @@ export function init(root) {
         gr.addColorStop(0, '#fffaf0'); gr.addColorStop(.18, '#e2dbca'); gr.addColorStop(.5, '#a58a68'); gr.addColorStop(.78, '#412a16'); gr.addColorStop(1, '#0c0805');
         g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
         g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(86, 70, 34, 14, -.6, 0, 7); g.fill();
-        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+        const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; return t;
     }
     function brace(dir) {
-        const pts = [[.38, 1], [.1, .96], [0, .74], [0, .3], [-.12, .07], [-.4, 0], [-.12, -.07], [0, -.3], [0, -.74], [.1, -.96], [.38, -1]].map(([x, y]) => new THREE.Vector3(x * dir, y, 0));
-        const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', .5);
-        return new THREE.Mesh(new THREE.TubeGeometry(curve, 90, .11, 20, false), new THREE.MeshMatcapMaterial({ matcap: matcap() }));
+        const pts = [[.38, 1], [.1, .96], [0, .74], [0, .3], [-.12, .07], [-.4, 0], [-.12, -.07], [0, -.3], [0, -.74], [.1, -.96], [.38, -1]].map(([x, y]) => new Vector3(x * dir, y, 0));
+        const curve = new CatmullRomCurve3(pts, false, 'catmullrom', .5);
+        return new Mesh(new TubeGeometry(curve, 90, .11, 20, false), new MeshMatcapMaterial({ matcap: matcap() }));
     }
     function wrap(ctx, text, x, y, maxW, lh) { const words = text.split(' '); let line = ''; let yy = y; words.forEach((w) => { const t = line + w + ' '; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, yy); line = w + ' '; yy += lh; } else line = t; }); ctx.fillText(line, x, yy); return yy; }
     function cardTexture(i, d) {
@@ -274,7 +274,7 @@ export function init(root) {
         g.font = '500 20px "JetBrains Mono", monospace'; g.globalAlpha = .75; let x = 40; d.tech.forEach((t) => { const w = g.measureText(t).width + 26; if (x + w > 490) return; g.strokeStyle = d.ink; g.lineWidth = 1.5; rr(x, 604, w, 40, 20); g.stroke(); g.fillText(t, x + 13, 631); x += w + 10; }); g.globalAlpha = 1;
         g.restore();
         rr(1, 1, 518, 678, r); g.strokeStyle = 'rgba(242,237,227,.28)'; g.lineWidth = 2; g.stroke();
-        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+        const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; return t;
     }
     const CARD_DEFS = [
         { title: 'Real-Time Digital Signage', tag: 'DESKTOP', tech: ['Electron', 'Fastify'], c1: '#412a16', c2: '#20160e', ink: '#e2dbca', line: 'rgba(226,219,202,.07)' },
@@ -286,23 +286,23 @@ export function init(root) {
     ];
     const CARD_POS = [[-.37, -.05, .00, -.18, .12, -.06], [.36, -.22, .3, .2, -.14, .05], [-.4, .3, .5, .12, .2, .04], [.40, .26, .1, -.16, -.12, -.05], [.0, -.42, -.4, .1, .1, .02], [.02, .44, -.5, -.08, -.1, .03]];
     function buildScene() {
-        scene = new THREE.Scene();
-        camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100); camera.position.z = 10;
+        scene = new Scene();
+        camera = new PerspectiveCamera(40, 1, 0.1, 100); camera.position.z = 10;
         braceL = brace(1); braceR = brace(-1);
-        const cm = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshMatcapMaterial({ matcap: matcap() }));
+        const cm = new Mesh(new BoxGeometry(1, 1, 1), new MeshMatcapMaterial({ matcap: matcap() }));
         cube = cm;
         scene.add(braceL, braceR, cube);
         // dust
         const n = 520, pos = new Float32Array(n * 3);
         for (let i = 0; i < n; i++) { pos[i * 3] = (Math.random() - .5) * 22; pos[i * 3 + 1] = (Math.random() - .5) * 60; pos[i * 3 + 2] = (Math.random() - .5) * 8 - 1; }
-        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-        dustMat = new THREE.PointsMaterial({ size: .035, color: 0xe2dbca, transparent: true, opacity: .55, depthWrite: false });
-        dust = new THREE.Points(geo, dustMat); scene.add(dust);
-        cardsGroup = new THREE.Group(); scene.add(cardsGroup);
+        const geo = new BufferGeometry(); geo.setAttribute('position', new BufferAttribute(pos, 3));
+        dustMat = new PointsMaterial({ size: .035, color: 0xe2dbca, transparent: true, opacity: .55, depthWrite: false });
+        dust = new Points(geo, dustMat); scene.add(dust);
+        cardsGroup = new Group(); scene.add(cardsGroup);
         const mk = () => {
             CARD_DEFS.forEach((d, i) => {
-                const mat = new THREE.MeshBasicMaterial({ map: cardTexture(i, d), transparent: true, side: THREE.DoubleSide });
-                const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 680 / 520), mat); m.userData = { i, p: CARD_POS[i] }; cardsGroup.add(m); cards.push(m);
+                const mat = new MeshBasicMaterial({ map: cardTexture(i, d), transparent: true, side: DoubleSide });
+                const m = new Mesh(new PlaneGeometry(1, 680 / 520), mat); m.userData = { i, p: CARD_POS[i] }; cardsGroup.add(m); cards.push(m);
             });
         };
         const fonts = document.fonts;
@@ -312,7 +312,7 @@ export function init(root) {
         if (!glOK) return;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(W, view.clientHeight, false);
-        if (camera) { camera.aspect = W / view.clientHeight; camera.updateProjectionMatrix(); upp = 2 * Math.tan(THREE.MathUtils.degToRad(20)) * camera.position.z / view.clientHeight; }
+        if (camera) { camera.aspect = W / view.clientHeight; camera.updateProjectionMatrix(); upp = 2 * Math.tan(MathUtils.degToRad(20)) * camera.position.z / view.clientHeight; }
     }
     // screen px (from view top-left) -> world
     const wx = (px) => (px - W / 2) * upp, wy = (py) => -(py - view.clientHeight / 2) * upp;
