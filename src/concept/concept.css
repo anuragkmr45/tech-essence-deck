@@ -297,3 +297,13 @@ body:has(#concept-root) nav:not(.sx-dock):not(.pg-toc){display:none}
 .cur-b{font:italic 300 40px/1 var(--serif);text-shadow:0 0 12px rgba(0,0,0,.25)}
 .cur-dot{width:5px;height:5px;border-radius:50%}
 .cur-lab{font:600 9.5px var(--mono);letter-spacing:.16em}
+
+/* card fly-through */
+.zfx{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:hidden}
+.zfx-dim{position:absolute;inset:0;background:#0b0704;opacity:0}
+.zfx-card{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:14px;background:linear-gradient(135deg,#4a3019,#1a110a 70%);border:1px solid rgba(198,182,159,.35);box-shadow:0 40px 90px rgba(0,0,0,.65);display:flex;flex-direction:column;justify-content:flex-end;padding:20px 22px;will-change:transform}
+.zfx-card small{font:500 11px var(--mono);letter-spacing:.16em;color:var(--tan);margin-bottom:6px}
+.zfx-card b{font:400 24px/1.1 var(--serif);color:#f2ede3}
+.zfx-br{position:absolute;top:50%;margin-top:-.6em;font:300 clamp(90px,26vw,180px)/1 var(--serif);color:#6b4a2a;opacity:0;will-change:transform}
+.zfx-br.l{left:4%}.zfx-br.r{right:4%}
+.zfx-streaks i{position:absolute;left:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#c6b69f);transform-origin:0 0;opacity:0}

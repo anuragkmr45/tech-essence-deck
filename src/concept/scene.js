@@ -593,7 +593,58 @@ export function init(root) {
         pageEl.setAttribute('aria-hidden', 'true');
         pageEl.innerHTML = '';
     }
-    $$('[data-pg]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openPage(el.dataset.pg); }));
+    /* ---------- card fly-through: work row lifts to centre, camera dives in, page opens ---------- */
+    const viewEl = $('.sx-view');
+    let flying = false;
+    function flyIntoPage(el, id) {
+        const d = PAGES[id];
+        if (reduce || flying || !viewEl || !d) { openPage(id); return; }
+        flying = true;
+        const vr = viewEl.getBoundingClientRect(), er = el.getBoundingClientRect();
+        const W = vr.width, H = vr.height;
+        const cw = Math.min(W * 0.72, 340), ch = cw * 0.62;
+        const x0 = er.left - vr.left, y0 = er.top - vr.top;
+        const title = (el.querySelector('h3') || {}).textContent || '';
+        const num = (el.querySelector('b') || {}).textContent || '';
+        const fx = document.createElement('div');
+        fx.className = 'zfx';
+        fx.innerHTML = '<div class="zfx-dim"></div><div class="zfx-br l">{</div><div class="zfx-br r">}</div><div class="zfx-streaks"></div><div class="zfx-card"><small>' + num + '</small><b>' + title + '</b></div>';
+        viewEl.appendChild(fx);
+        const card = fx.querySelector('.zfx-card'), dim = fx.querySelector('.zfx-dim');
+        const bl = fx.querySelector('.zfx-br.l'), br = fx.querySelector('.zfx-br.r'), st = fx.querySelector('.zfx-streaks');
+        let streaks = '';
+        for (let k = 0; k < 22; k++) { const a = k / 22 * Math.PI * 2; streaks += '<i data-a="' + a + '" data-r="' + (0.4 + ((k * 37) % 10) / 10) + '"></i>'; }
+        st.innerHTML = streaks;
+        const sl = st.querySelectorAll('i');
+        card.style.width = cw + 'px'; card.style.height = ch + 'px';
+        const cx1 = W / 2 - cw / 2, cy1 = H / 2 - ch / 2;
+        const sx0 = er.width / cw, sy0 = er.height / ch;
+        const T = 950, LIFT = 0.32, OPEN = 0.78;
+        const t0 = performance.now(); let opened = false;
+        const eo = (x) => 1 - Math.pow(1 - x, 3), ei = (x) => x * x * x;
+        function frame(now) {
+            const t = Math.min(1, (now - t0) / T);
+            const lift = eo(Math.min(1, t / LIFT));
+            const dv = ei(Math.max(0, (t - LIFT) / (1 - LIFT)));
+            const x = x0 + (cx1 - x0) * lift, y = y0 + (cy1 - y0) * lift;
+            const scx = sx0 + (1 - sx0) * lift, scy = sy0 + (1 - sy0) * lift;
+            const zoom = Math.exp(Math.log(Math.max(W, H) / cw * 2.6) * dv);
+            card.style.transform = 'translate(' + x + 'px,' + y + 'px) perspective(900px) rotateY(' + (-8 * lift * (1 - dv)) + 'deg) scale(' + (scx * zoom) + ',' + (scy * zoom) + ')';
+            card.style.opacity = t > OPEN ? Math.max(0, 1 - (t - OPEN) / (1 - OPEN)) : 1;
+            dim.style.opacity = lift * 0.85 * (t > OPEN ? Math.max(0, 1 - (t - OPEN) / (1 - OPEN)) : 1);
+            const bo = lift * (1 - Math.max(0, (t - 0.85) / 0.15));
+            bl.style.opacity = br.style.opacity = bo;
+            bl.style.transform = 'translateX(' + (-dv * W * 0.55) + 'px)'; br.style.transform = 'translateX(' + (dv * W * 0.55) + 'px)';
+            bl.style.filter = br.style.filter = 'blur(' + (dv * 8) + 'px)';
+            sl.forEach((n) => { const a = +n.dataset.a, r = +n.dataset.r, dist = (40 + dv * Math.max(W, H) * 0.9) * r, len = 8 + dv * 220;
+                n.style.width = len + 'px'; n.style.opacity = dv > 0.02 ? 0.55 * bo : 0;
+                n.style.transform = 'translate(' + (W / 2 + Math.cos(a) * dist) + 'px,' + (H / 2 + Math.sin(a) * dist * 0.6) + 'px) rotate(' + a + 'rad)'; });
+            if (t >= OPEN && !opened) { opened = true; openPage(id); }
+            if (t < 1) requestAnimationFrame(frame); else { fx.remove(); flying = false; }
+        }
+        requestAnimationFrame(frame);
+    }
+    $$('[data-pg]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); if (el.classList.contains('row')) flyIntoPage(el, el.dataset.pg); else openPage(el.dataset.pg); }));
     if (pageEl) pageEl.addEventListener('click', (e) => {
         if (e.target.closest('[data-pg-close]')) { closePage(); return; }
         const tocLink = e.target.closest('[data-toc]');
