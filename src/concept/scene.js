@@ -374,9 +374,23 @@ export function init(root) {
     const secHTML = (secs) => secs.map(([t, body, bullets], i) =>
         `<section class="pg-sec rv" id="pgsec-${i}"><div class="pg-sn">${String(i + 1).padStart(2, '0')}</div><div class="pg-sb"><h3>${t}</h3><p>${body}</p>${bullets ? '<ul>' + bullets.map((b) => `<li>${b}</li>`).join('') + '</ul>' : ''}</div></section>`).join('');
     const PAGES = {
+        'p-hexmon': {
+            crumb: 'Work / 01', kind: 'Next project', next: 'p-signage', nextTitle: 'Real-Time Digital Signage System',
+            tags: ['Post-quantum', 'Zero-trust', 'Air-gapped', 'Deployed'],
+            title: 'Quantum-Safe Secure Access Platform', sub: 'HexShield, HexVPN and HexDNS: a post-quantum secure access stack for air-gapped, high-security networks',
+            facts: [['Role', 'Engineer, product end to end'], ['Company', 'Hexmon Technology'], ['Security', 'PQC grade, zero-trust'], ['Deployed', 'Air-gapped high-security facilities']],
+            tldr: ['Three products, one platform: zero-trust access, PQC VPN, on-prem PQC DNS', 'Built for networks with no external dependency', 'I was part of the whole product, from first idea to running deployment', 'In use at air-gapped high-security facilities in India'],
+            secs: [
+                ['The Problem', 'Networks that cannot touch the public internet still need strong, modern access control, and today\'s encryption will not hold up against quantum computers.', ['Air-gapped environments cannot rely on cloud identity or external DNS', 'Long-lived secrets need post-quantum protection now', 'Access must be controlled by name and identity, not by open network reach']],
+                ['The Platform', 'Three products that work together as one secure access stack.', ['<b>HexShield</b>: zero-trust layer that registers internal apps and checks every request against identity and policy', '<b>HexVPN</b>: post-quantum VPN for client access', '<b>HexDNS</b>: on-prem authoritative DNS with post-quantum grade certificates']],
+                ['My Part', 'I was part of the product from start to finish, not one slice of it.', ['Product design', 'Research and study of post-quantum approaches', 'Planning', 'Implementation', 'Testing', 'Working with the team through delivery and deployment']],
+                ['Source', 'HexShield is open to read on GitHub. HexVPN and HexDNS are not public.', ['<a href="https://github.com/anuragkmr45/HexShield" target="_blank" rel="noopener">github.com/anuragkmr45/HexShield</a>']],
+            ],
+            stack: ['Post-quantum crypto', 'Zero-trust', 'Node.js', 'PostgreSQL', 'Docker', 'mTLS', 'DNS', 'VPN'],
+        },
         'p-signage': {
             media: '12:48', log: [['version', 'Dec 2026', 'v2.3 - interactive touch display support'],['deploy', 'Nov 2026', 'Fleet rollout: 2,000 additional devices'],['video', 'Nov 2026', 'Telemetry pipeline walkthrough (12:48)'],['manual', 'Oct 2026', 'Player install & provisioning guide (PDF)'],['event', 'Sep 2026', 'Enterprise launch with pilot customers']],
-            crumb: 'Work / 01', kind: 'Next project', next: 'p-exam', nextTitle: 'University Online Exam Software',
+            crumb: 'Work / 02', kind: 'Next project', next: 'p-exam', nextTitle: 'University Online Exam Software',
             tags: ['Live', 'Enterprise', 'Real-time', 'Offline-first'],
             title: 'Real-Time Digital Signage System', sub: 'Enterprise-grade digital signage platform with offline-first architecture',
             facts: [['Role', 'Lead Full-Stack Engineer'], ['Timeline', '8 months'], ['Team', '5 engineers'], ['Platform', 'Desktop (Electron) + Web']],
@@ -392,7 +406,7 @@ export function init(root) {
         },
         'p-exam': {
             media: '8:21', log: [['version', 'Nov 2026', 'v1.4 - proctoring v2'],['deploy', 'Oct 2026', 'Exam season 3: zero-downtime run'],['manual', 'Sep 2026', 'Admin portal handbook (PDF)']],
-            crumb: 'Work / 02', kind: 'Next project', next: 'p-vidchat', nextTitle: 'VidChat',
+            crumb: 'Work / 03', kind: 'Next project', next: 'p-vidchat', nextTitle: 'VidChat',
             tags: ['Live', 'EdTech', 'High-scale'],
             title: 'University Online Exam Software', sub: 'Scalable examination platform for educational institutions',
             facts: [['Role', 'Lead Backend Engineer'], ['Timeline', '6 months'], ['Team', '4 engineers + 1 PM'], ['Platform', 'Web + Mobile (React Native)']],
@@ -405,7 +419,7 @@ export function init(root) {
         },
         'p-vidchat': {
             media: '5:02', log: [['version', 'Aug 2026', 'v1.1 - ICE restart & reconnect'],['video', 'Aug 2026', 'NAT traversal explained (5:02)']],
-            crumb: 'Work / 03', kind: 'Next project', next: 'p-magic', nextTitle: 'Magic Notes',
+            crumb: 'Work / 04', kind: 'Next project', next: 'p-magic', nextTitle: 'Magic Notes',
             tags: ['Solo', 'WebRTC', 'Real-time'],
             title: 'VidChat', sub: 'Real-time video calling with WebRTC',
             facts: [['Role', 'Solo Developer'], ['Timeline', '3 weeks'], ['Team', 'Just me'], ['Platform', 'Web']],
@@ -418,7 +432,7 @@ export function init(root) {
         },
         'p-magic': {
             media: '6:40', log: [['event', 'Dec 2026', '18th contributor merged'],['version', 'Nov 2026', 'Folders & course structure']],
-            crumb: 'Work / 04', kind: 'Next project', next: 'p-encrypt', nextTitle: '@anuragkmr_45/encrypt-decrypt',
+            crumb: 'Work / 05', kind: 'Next project', next: 'p-encrypt', nextTitle: '@anuragkmr_45/encrypt-decrypt',
             tags: ['Open source', 'Maintainer', '18+ contributors'],
             title: 'Magic Notes', sub: 'Collaborative note-taking for students',
             facts: [['Role', 'Project Lead & Maintainer'], ['Timeline', 'Ongoing'], ['Team', '18+ contributors'], ['Platform', 'Web']],
@@ -431,7 +445,7 @@ export function init(root) {
         },
         'p-encrypt': {
             media: '4:15', log: [['version', 'Jul 2026', 'v1.0 on npm'],['manual', 'Jul 2026', 'API reference (docs)']],
-            crumb: 'Work / 05', kind: 'Next project', next: 'p-signage', nextTitle: 'Real-Time Digital Signage System',
+            crumb: 'Work / 06', kind: 'Next project', next: 'p-signage', nextTitle: 'Real-Time Digital Signage System',
             tags: ['npm package', 'Security', 'Zero deps'],
             title: '@anuragkmr_45/encrypt-decrypt', sub: 'Lightweight encryption utility for Node.js',
             facts: [['Role', 'Solo Developer'], ['Timeline', '2 weeks'], ['Team', 'Just me'], ['Platform', 'Node.js']],
