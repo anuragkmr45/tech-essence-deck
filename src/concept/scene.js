@@ -563,7 +563,7 @@ export function init(root) {
     const listenHTML = (d) => d.listen ? `<div class="pg-listen"><div class="pg-play sm"><b>&#9654;</b></div><div class="pg-wave">${Array.from({ length: 28 }, (_, i) => `<i style="height:${6 + Math.round(14 * Math.abs(Math.sin(i * 1.7)))}px"></i>`).join('')}</div><div class="pg-listen-meta"><small>Listen to this article</small><span>${d.listen} &middot; 1&times;</span></div></div>` : '';
     const authorHTML = (d) => d.author ? `<div class="pg-author"><i>{a}</i><div><b>Anurag Kumar</b><span>${d.author}</span></div></div>` : '';
     function pageHTML(d) {
-        const tldrLabel = d.listen ? 'Key takeaways' : 'TL;DR';
+        const tldrLabel = d.listen ? 'Key takeaways' : 'In short';
         const stackLabel = d.listen ? 'References & topics' : 'Built with';
         const toc = [[tldrLabel, 'pgsec-tldr'], ...d.secs.map((sc, i) => [sc[0], 'pgsec-' + i])];
         if (d.log) toc.push(['Project log', 'pgsec-log']);

@@ -35,7 +35,7 @@ const TldrSection = ({ tldr }: TldrSectionProps) => {
 
   return (
     <div className="bg-secondary/20 rounded-xl border border-secondary/50 p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-6">TL;DR</h3>
+      <h3 className="text-lg font-semibold text-foreground mb-6">In short</h3>
       <div className="space-y-4">
         {items.map((item, index) => (
           <div

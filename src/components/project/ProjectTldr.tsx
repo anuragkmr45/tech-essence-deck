@@ -9,7 +9,7 @@ const ProjectTldr = ({ items }: ProjectTldrProps) => {
     <div className="bg-secondary/20 rounded-xl border border-secondary/50 p-6">
       <h3 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
         <span className="w-1 h-5 bg-primary rounded-full" />
-        Overview / TL;DR
+        Overview / In short
       </h3>
       <ul className="space-y-3">
         {items.map((item, index) => (

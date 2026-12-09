@@ -56,7 +56,7 @@ const ProjectDetailPage = ({ project, adjacent, related }: ProjectPageData) => {
 
   // Collect all sections for navigation
   const allSections = [
-    { id: "overview", title: "Overview / TL;DR" },
+    { id: "overview", title: "Overview / In short" },
     project.sections.problemAndGoal,
     project.sections.solution,
     project.sections.myContribution,
