@@ -393,7 +393,7 @@ export function init(root) {
             crumb: 'Work / 02', kind: 'Next project', next: 'p-exam', nextTitle: 'University Online Exam Software',
             tags: ['Live', 'Enterprise', 'Real-time', 'Offline-first'],
             title: 'Real-Time Digital Signage System', sub: 'Enterprise-grade digital signage platform with offline-first architecture',
-            facts: [['Role', 'Lead Full-Stack Engineer'], ['Timeline', '8 months'], ['Team', '5 engineers'], ['Platform', 'Desktop (Electron) + Web']],
+            facts: [['Role', 'Lead Engineer & Product Owner'], ['Timeline', '8 months'], ['Team', '2 engineers + 1 QA'], ['Platform', 'Desktop (Electron) + Web']],
             tldr: ['Offline-first Electron players that sync seamlessly when online', 'Real-time telemetry for 10,000+ devices', 'React CMS with drag-and-drop content scheduling', '99.9% uptime with automatic failover', 'Content deployment cut from hours to minutes'],
             secs: [
                 ['Problem & Goal', 'Businesses needed a reliable way to manage digital displays across many locations without constant internet connectivity. Existing solutions were expensive, unreliable, and lacked real-time monitoring.', ['Existing solutions required constant connectivity', 'No visibility into device health across locations', 'Content updates took hours to propagate', 'High licensing costs for enterprise features']],

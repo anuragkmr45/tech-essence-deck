@@ -62,7 +62,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     status: "live",
     coverImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop",
     quickFacts: {
-      role: "Lead Full-Stack Engineer",
+      role: "Lead Engineer & Product Owner",
       timeline: "8 months",
       teamSize: "5 Engineers",
       platform: "Desktop (Electron) + Web",
