@@ -378,8 +378,8 @@ export function init(root) {
             crumb: 'Work / 01', kind: 'Next project', next: 'p-signage', nextTitle: 'Real-Time Digital Signage System',
             tags: ['Post-quantum', 'Zero-trust', 'Air-gapped', 'Deployed'],
             title: 'Quantum-Safe Secure Access Platform', sub: 'HexShield, HexVPN and HexDNS: a post-quantum secure access stack for air-gapped, high-security networks',
-            facts: [['Role', 'Engineer, product end to end'], ['Company', 'Hexmon Technology'], ['Security', 'PQC grade, zero-trust'], ['Deployed', 'Air-gapped high-security facilities']],
-            tldr: ['Three products, one platform: zero-trust access, PQC VPN, on-prem PQC DNS', 'Built for networks with no external dependency', 'I was part of the whole product, from first idea to running deployment', 'In use at air-gapped high-security facilities in India'],
+            facts: [['Role', 'Engineer, product end to end'], ['Company', 'Hexmon Technology'], ['Security', 'PQC grade, zero-trust'], ['Trusted by', 'MCEME, DRDO and other enterprises']],
+            tldr: ['Three products, one platform: zero-trust access, PQC VPN, on-prem PQC DNS', 'Built for networks with no external dependency', 'I was part of the whole product, from first idea to running deployment', 'Trusted by MCEME, DRDO and other enterprises'],
             secs: [
                 ['The Problem', 'Networks that cannot touch the public internet still need strong, modern access control, and today\'s encryption will not hold up against quantum computers.', ['Air-gapped environments cannot rely on cloud identity or external DNS', 'Long-lived secrets need post-quantum protection now', 'Access must be controlled by name and identity, not by open network reach']],
                 ['The Platform', 'Three products that work together as one secure access stack.', ['<b>HexShield</b>: zero-trust layer that registers internal apps and checks every request against identity and policy', '<b>HexVPN</b>: post-quantum VPN for client access', '<b>HexDNS</b>: on-prem authoritative DNS with post-quantum grade certificates']],
