@@ -64,7 +64,7 @@ export const projectDetails: Record<string, ProjectDetail> = {
     quickFacts: {
       role: "Lead Engineer & Product Owner",
       timeline: "8 months",
-      teamSize: "5 Engineers",
+      teamSize: "2 engineers + 1 QA",
       platform: "Desktop (Electron) + Web",
       techStack: ["React", "Electron.js", "TypeScript", "Fastify", "PostgreSQL", "Socket.IO", "Redis"],
       tags: ["Enterprise", "Real-time", "Offline-first", "IoT"],
