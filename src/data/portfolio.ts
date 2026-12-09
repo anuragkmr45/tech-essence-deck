@@ -33,7 +33,7 @@ export const experience = [
   },
   {
     period: "2024",
-    title: "Software Developer Intern",
+    title: "Software Developer",
     company: "CARS24",
     location: "Bangalore",
     description: "Contributing to C2C marketplace platforms serving millions of users.",

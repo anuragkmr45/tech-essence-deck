@@ -510,7 +510,7 @@ export function init(root) {
             stack: ['WebRTC', 'Socket.IO', 'TypeScript'],
         },
         'e-hexmon': {
-            crumb: 'Experience / 01', kind: 'Next role', next: 'e-cars24', nextTitle: 'Software Developer Intern, CARS24',
+            crumb: 'Experience / 01', kind: 'Next role', next: 'e-cars24', nextTitle: 'Software Developer, CARS24',
             tags: ['Current', 'Engineer'],
             title: 'Engineer', sub: 'Hexmon Technology',
             facts: [['Period', '2024 — Present'], ['Company', 'Hexmon Technology'], ['Focus', 'Enterprise systems'], ['Mode', 'Full-time']],
@@ -523,7 +523,7 @@ export function init(root) {
         'e-cars24': {
             crumb: 'Experience / 02', kind: 'Next role', next: 'e-udbha', nextTitle: 'Full-Stack Mobile App Developer, UDBHA',
             tags: ['Internship', 'Marketplace'],
-            title: 'Software Developer Intern', sub: 'CARS24',
+            title: 'Software Developer', sub: 'CARS24',
             facts: [['Period', '2024'], ['Company', 'CARS24'], ['Focus', 'C2C marketplace'], ['Mode', 'Internship']],
             tldr: ['Shipped C2C Sell & Buy journeys on consumer and CRM platforms', 'Worked inside a large Nx monorepo', 'Improved real-time chat, wallet, and notifications at scale'],
             secs: [
