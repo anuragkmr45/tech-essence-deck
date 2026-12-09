@@ -376,17 +376,17 @@ export function init(root) {
     const PAGES = {
         'p-hexmon': {
             crumb: 'Work / 01', kind: 'Next project', next: 'p-signage', nextTitle: 'Real-Time Digital Signage System',
-            tags: ['Post-quantum', 'Zero-trust', 'Air-gapped', 'Deployed'],
-            title: 'Quantum-Safe Secure Access Platform', sub: 'HexShield, HexVPN and HexDNS: a post-quantum secure access stack for air-gapped, high-security networks',
+            tags: ['Post-quantum', 'Zero-trust', 'Air-gapped', 'Enterprise'],
+            title: 'HexShield', sub: 'A post-quantum grade zero-trust access platform for air-gapped, high-security networks',
             facts: [['Role', 'Engineer, product end to end'], ['Company', 'Hexmon Technology'], ['Security', 'PQC grade, zero-trust'], ['Trusted by', 'MCEME, DRDO and other enterprises']],
-            tldr: ['Three products, one platform: zero-trust access, PQC VPN, on-prem PQC DNS', 'Built for networks with no external dependency', 'I was part of the whole product, from first idea to running deployment', 'Trusted by MCEME, DRDO and other enterprises'],
+            tldr: ['Zero-trust access control for networks with no external dependency', 'Post-quantum grade security', 'I was part of the whole product, from first idea to running deployment', 'Trusted by MCEME, DRDO and other enterprises'],
             secs: [
-                ['The Problem', 'Networks that cannot touch the public internet still need strong, modern access control, and today\'s encryption will not hold up against quantum computers.', ['Air-gapped environments cannot rely on cloud identity or external DNS', 'Long-lived secrets need post-quantum protection now', 'Access must be controlled by name and identity, not by open network reach']],
-                ['The Platform', 'Three products that work together as one secure access stack.', ['<b>HexShield</b>: zero-trust layer that registers internal apps and checks every request against identity and policy', '<b>HexVPN</b>: post-quantum VPN for client access', '<b>HexDNS</b>: on-prem authoritative DNS with post-quantum grade certificates']],
+                ['The Problem', 'Networks that cannot touch the public internet still need strong, modern access control, and today\'s encryption will not hold up against quantum computers.', ['Air-gapped environments cannot rely on cloud identity', 'Long-lived secrets need post-quantum protection now', 'Access must be controlled by identity and policy, not by open network reach']],
+                ['The Product', 'HexShield is the zero-trust layer. It registers internal applications and checks every request against identity and policy before an app goes live.', ['Application registry with access policies', 'Identity and policy checks on every request', 'Gateway with mutual TLS', 'Built for on-prem and air-gapped deployment']],
                 ['My Part', 'I was part of the product from start to finish, not one slice of it.', ['Product design', 'Research and study of post-quantum approaches', 'Planning', 'Implementation', 'Testing', 'Working with the team through delivery and deployment']],
-                ['Source', 'HexShield is open to read on GitHub. HexVPN and HexDNS are not public.', ['<a href="https://github.com/anuragkmr45/HexShield" target="_blank" rel="noopener">github.com/anuragkmr45/HexShield</a>']],
+                ['Source', 'The HexShield code is on GitHub.', ['<a href="https://github.com/anuragkmr45/HexShield" target="_blank" rel="noopener">github.com/anuragkmr45/HexShield</a>']],
             ],
-            stack: ['Post-quantum crypto', 'Zero-trust', 'Node.js', 'PostgreSQL', 'Docker', 'mTLS', 'DNS', 'VPN'],
+            stack: ['Post-quantum crypto', 'Zero-trust', 'Node.js', 'PostgreSQL', 'Docker', 'mTLS'],
         },
         'p-signage': {
             media: '12:48', log: [['version', 'Dec 2026', 'v2.3 - interactive touch display support'],['deploy', 'Nov 2026', 'Fleet rollout: 2,000 additional devices'],['video', 'Nov 2026', 'Telemetry pipeline walkthrough (12:48)'],['manual', 'Oct 2026', 'Player install & provisioning guide (PDF)'],['event', 'Sep 2026', 'Enterprise launch with pilot customers']],
